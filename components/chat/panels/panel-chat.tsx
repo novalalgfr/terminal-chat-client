@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Message } from '../types';
 
 interface Props {
@@ -12,10 +12,6 @@ interface Props {
 export function PanelChat({ username, messages, onlineUsers, onSendMessage, onLogout }: Props) {
 	const [input, setInput] = useState('');
 	const bottomRef = useRef<HTMLDivElement>(null);
-
-	useEffect(() => {
-		bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-	}, [messages]);
 
 	const handleSend = () => {
 		if (!input.trim()) return;
